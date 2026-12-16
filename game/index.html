@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Midnight Museum — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23141021' stroke='%23e8b64c' stroke-width='6'/%3E%3Cpath d='M50 8a42 42 0 0 1 0 84z' fill='%23e8b64c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">◐</div>
+      <div>
+        <h1>The Midnight Museum</h1>
+        <p id="level-name">Five galleries. One forger. Forty-two lies.</p>
+      </div>
+    </div>
+    <div class="stats" role="status" aria-live="polite">
+      <div class="stat"><span>Level</span><strong id="stat-level">– / 5</strong></div>
+      <div class="stat found"><span>Found</span><strong id="stat-found">0 / 0</strong></div>
+      <div class="stat remain"><span>Still hidden</span><strong id="stat-remain">0</strong></div>
+      <div class="stat"><span>Time</span><strong id="stat-time">0:00</strong></div>
+      <div class="stat"><span>Score</span><strong id="stat-score">0</strong></div>
+      <div class="stat"><span>Streak</span><strong id="stat-streak">×0</strong></div>
+    </div>
+  </header>
+
+  <div id="timebar" aria-hidden="true"><div id="timebar-fill"></div></div>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="tag original">Original</span><span class="panel-note">click either picture</span></figcaption>
+      <div class="panel" id="panel-left">
+        <canvas id="canvas-left" width="480" height="360"></canvas>
+        <canvas class="overlay" id="overlay-left" width="480" height="360"></canvas>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="tag forgery">The forgery</span><span class="panel-note">what did the forger change?</span></figcaption>
+      <div class="panel" id="panel-right">
+        <canvas id="canvas-right" width="480" height="360"></canvas>
+        <canvas class="overlay" id="overlay-right" width="480" height="360"></canvas>
+      </div>
+    </figure>
+
+    <div id="curtain">
+      <div class="card">
+        <p class="eyebrow" id="card-eyebrow">A spot-the-difference mystery</p>
+        <h2 id="card-title">The Midnight Museum</h2>
+        <p id="card-body"></p>
+        <div id="card-stars" aria-hidden="true"></div>
+        <button id="card-button" type="button">Enter the museum</button>
+        <p class="keys">Mouse / touch to mark · <b>H</b> hint · <b>P</b> pause · <b>M</b> mute ·
+          arrows + <b>Space</b> play by keyboard · <b>Tab</b> switches picture</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <div id="progress" aria-label="Gallery progress"></div>
+    <p id="message" role="status" aria-live="polite">Find every change the forger made before the guard returns.</p>
+    <div class="buttons">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart level</button>
+      <button id="btn-mute" type="button">Sound on</button>
+    </div>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
